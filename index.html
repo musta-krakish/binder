@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Биндер клуба</title>
+  <meta name="description" content="Карты Magic: The Gathering из биндера клуба: поиск, фильтры по сетам, цены.">
+  <link rel="preconnect" href="https://docs.google.com">
+  <link rel="preconnect" href="https://api.scryfall.com">
+  <link rel="preconnect" href="https://cards.scryfall.io">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="logo" id="title">Биндер клуба</h1>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.87 10.59l4.27 4.27 1.41-1.41-4.27-4.27A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        <input id="q" type="search" placeholder="Найти карту или сет…" autocomplete="off" spellcheck="false">
+      </div>
+      <select id="sort" aria-label="Сортировка">
+        <option value="name">По названию</option>
+        <option value="price-desc">Сначала дорогие</option>
+        <option value="price-asc">Сначала дешёвые</option>
+        <option value="set">По сету</option>
+      </select>
+      <button id="filters-toggle" class="btn filters-toggle" type="button">
+        Фильтры <span id="filters-badge" class="pill" hidden></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <span>Фильтры</span>
+        <button id="sidebar-close" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+
+      <section class="filter-group">
+        <h2>Редкость</h2>
+        <div id="rarity-chips" class="chips"></div>
+      </section>
+
+      <section class="filter-group">
+        <h2>Прочее</h2>
+        <div id="misc-chips" class="chips"></div>
+      </section>
+
+      <section class="filter-group sets-group">
+        <div class="sets-head">
+          <h2>Сеты</h2>
+          <button id="sets-clear" class="link-btn" type="button" hidden>Сбросить</button>
+        </div>
+        <input id="set-q" class="set-search" type="search" placeholder="Найти сет…" autocomplete="off">
+        <ul id="set-list" class="set-list"></ul>
+      </section>
+    </aside>
+    <div id="backdrop" class="backdrop" hidden></div>
+
+    <main class="main">
+      <div class="toolbar">
+        <div id="status" class="status">Загружаю таблицу…</div>
+        <div id="active" class="active-filters"></div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="sentinel" class="sentinel"></div>
+      <div id="empty" class="empty" hidden>
+        Ничего не нашлось. <button id="reset-all" class="link-btn" type="button">Сбросить фильтры</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal">
+    <button class="icon-btn modal-close" type="button" data-close aria-label="Закрыть">✕</button>
+    <div class="modal-body">
+      <div class="modal-img">
+        <img id="m-img" alt="">
+        <button id="m-flip" class="btn flip" type="button" hidden>⟲ Перевернуть</button>
+      </div>
+      <div class="modal-info">
+        <h2 id="m-name"></h2>
+        <div id="m-set" class="m-set"></div>
+        <dl id="m-props" class="m-props"></dl>
+        <div id="m-price" class="m-price"></div>
+        <a id="m-link" class="btn primary" target="_blank" rel="noopener">Открыть на Scryfall ↗</a>
+        <div class="m-nav">
+          <button id="m-prev" class="btn" type="button">← Пред.</button>
+          <button id="m-next" class="btn" type="button">След. →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
